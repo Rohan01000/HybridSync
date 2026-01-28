@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="box"></div>
+    <div class="container">
+        
+        <div id="authContainer" >
+            <div class="intro">
+                <h1>APP HIGHLIGHTS</h1>
+                <br>
+                <p id="text1">Hybrid C + WebSockets: Uses a high-performance, multi-threaded C server with a Node.js bridge to power a modern web UI.</p>
+                <p id="text2">Reader-Writer Locks: Enforces strict "reader" (view-only) and "writer" (chat) roles using advanced concurrency controls.</p>
+                <p id="text3">Persistent & Secure: Integrates MySQL for user accounts, offline message storage, and a complete user-blocking system.</p>
+                <p id="text4">Exclusive Writer & Shared Reader Access: Enforces strict access rules where a single "Writer" blocks all other users, while "Readers" can join simultaneously but will block any "Writers".</p>
+            </div>
+            <div class="entrypage">
+                <h2>Login / Signup</h2>
+                <form id="authForm">
+                    <select id="action">
+                        <option value="login">Login</option>
+                        <option value="signup">Sign Up</option>
+                    </select><br>
+                    <input type="text" id="username" placeholder="Username" required><br>
+                    <input type="password" id="password" placeholder="Password" required><br>
+                    <select id="role" >
+                        <option value="" disabled selected>Select Role</option>
+                        <option value="Reader">Reader</option>
+                        <option value="Writer">Writer</option>
+                    </select>
+                    <br>
+                    <button type="submit">Submit</button>
+                </form>
+            <div id="authMsg"></div>
+        </div>
+        </div>
+        
+        <div id="waitingContainer" style="display:none; text-align:center;">
+            <div class="pos">
+                <h2 id="waitingText">Checking access...</h2>
+                <p>Please wait while we check if you can enter.</p>
+            </div>
+            <ul>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+            <li></li>
+        </ul>
+        </div>
+
+        
+        <div id="readerContainer" style="display:none;">
+            <h2>Reader</h2>
+            <select name="friends" id="friends">
+                <option value="" disabled selected hidden>Select Username</option>
+            </select>
+            <div class="texts"></div>
+            <button id="downloadChatBtn">Download Chat</button>
+        </div>
+
+        <div id="chatContainer" style="display:none;">
+            <h2>Chat</h2>
+            <input type="text" id="recipient" placeholder="Recipient Name"><br>
+            <input type="text" id="message" placeholder="Enter Your Message"><br>
+            
+            <button id="sendBtn">Send</button>
+            <div class="buttons">
+                <button id="logoutBtn">Logout</button>
+                <button id="blockBtn">Block</button>
+            </div>
+            <button id="unblockBtn">Unblock</button>
+                
+            <pre id="chatArea"></pre>
+        </div>
+
+        <div id="adminContainer" style="display:none;">
+            <div class="onlineusers">
+                <h1>Online Users:</h1>
+                <ul id="onlineUsersList"></ul>
+            </div>
+            <div class="chat">
+                <h1>Chat Messages:</h1>
+                <pre id="adminChatArea"></pre>
+            </div>
+            <div class="options">
+                <h1>Actions:</h1>
+                <p>Click a user to block/unblock</p>
+            </div>
+            <div class="blockusers">
+                <h1>Blocked Users:</h1>
+                <ul id="blockedUsersList"></ul>
+            </div>
+        </div>
+
+    </div>
+    <script src="client.js"></script>
+</body>
+</html>

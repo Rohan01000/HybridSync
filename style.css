@@ -1,0 +1,555 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: rgb(8, 6, 20);
+    /* background-color: black; */
+    color: #fff;
+    overflow: hidden;
+}
+
+
+.container {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    width: 100vw;
+    z-index: 2;
+}
+
+#authContainer, #chatContainer {
+    width: 400px;  
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #33333372;
+}
+
+#authContainer{
+    border: 2px solid grey;
+}
+
+#chatContainer{
+    width: 50%;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+input, select,button {
+    display: block;
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #555;
+    background-color: #222;
+    color: #fff;
+    font-size: 16px;
+    transition: 0.3s ease-out;
+    letter-spacing: 1px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border: 1px solid lightskyblue;
+    background-color: white;
+    color: black;
+    transition: 0.3s ease-out;
+}
+
+input:focus{
+    transform: scale(1.05);
+    
+}
+
+button {
+    cursor: pointer;
+    background-color: #555;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #777;
+}
+
+#chatArea {
+    height: 300px;
+    overflow-y: auto;
+    padding: 10px;
+    border: 1px solid #555;
+    background-color: #111;
+    white-space: pre-wrap;
+    background-color: white;
+    color: black;
+}
+
+#chatArea::-webkit-scrollbar {
+    width: 8px;
+}
+
+#chatArea::-webkit-scrollbar-thumb {
+    background-color: #555;
+    border-radius: 4px;
+}
+
+#chatContainer .buttons{
+    display: flex;
+    gap: 5px;
+}
+
+#authContainer button {
+    /* background-image: linear-gradient(to bottom,magenta,rgb(7, 15, 90)); */
+    /* background-size: 400% 400%; */
+    /* font-weight: 600; */
+    position: relative;
+    background-color: #111;
+    border-radius: 10px;
+    border: none;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 0;
+}
+
+#authContainer button::after{
+    content: '';
+    height: 110%;
+    width: 102%;
+    border-radius: inherit;
+    background-image: linear-gradient(to bottom right,#e100ffaa,#008cffc7);
+    position: absolute;
+    z-index: -1;
+    background-size: 400% 400%;
+    animation: colorchange 1s ease infinite;
+}
+
+#chatContainer{
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 50px 5px black;
+}
+
+#authContainer button:hover {
+    box-shadow: 20px 0 50px #008cff40,-20px 0 50px #e100ff40;
+}
+
+#chatContainer #logoutBtn {
+    /* background-color: rgb(59, 130, 237);  */
+    background-color:#07244f; 
+}
+
+#chatContainer #logoutBtn:hover {
+    /* background-color: rgb(0, 88, 221);  */
+    background-color:#033f9a; 
+}
+#chatContainer #sendBtn {
+    /* background-color: rgb(0, 156, 26);  */
+    background-color: rgb(145, 33, 209);
+}
+
+#chatContainer #blockBtn {
+    background-color:#07244f; 
+}
+
+#chatContainer #sendBtn:hover {
+    background-color: rgb(179, 76, 238);
+}
+
+#chatContainer #blockBtn:hover {
+    background-color:#033f9a; 
+}
+
+#chatContainer #unblockBtn{
+    background-color: rgb(145, 33, 209);
+}
+
+#chatContainer #unblockBtn:hover{
+    background-color: rgb(179, 76, 238);
+}
+
+#adminContainer {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 10px;
+    height: 100vh;
+    width: 100%;
+    padding: 10px;
+    background-color: #222;
+}
+
+#adminContainer .onlineusers {
+    grid-column: 1;
+    grid-row: 1;
+    background-color: #333;
+    border-radius: 10px;
+    padding: 10px;
+    overflow-y: auto;          
+}
+
+#adminContainer .onlineusers ul {
+    list-style: none;          
+    margin: 0;
+    padding: 0;
+}
+
+#adminContainer .onlineusers ul li {
+    padding: 5px 10px;         
+    border-bottom: 1px solid #555; 
+    cursor: pointer;
+}
+
+#adminContainer .onlineusers ul li:hover {
+    background-color: #555;    
+}
+
+#adminContainer .chat {
+    grid-column: 2/4;
+    grid-row: 1;
+    background-color: #111;
+    border-radius: 10px;
+    padding: 10px;
+    overflow-y: auto;
+}
+
+#adminContainer .options {
+    grid-column: 1/3;
+    grid-row: 2;
+    background-color: #444;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+#adminContainer .blockusers {
+    grid-column: 3;
+    grid-row: 2;
+    background-color: #550000;
+    border-radius: 10px;
+    padding: 10px;
+    overflow-y: auto;          
+}
+
+#adminContainer .block ul {
+    list-style: none;
+    margin: 0;
+    padding: 10px;
+}
+
+#adminContainer .block ul li {
+    padding: 5px 10px;
+    border-bottom: 1px solid #770000;
+    cursor: default;
+}
+
+#readerContainer{
+    display: grid;
+    width: 50%;  
+    padding: 20px;
+    border-radius: 10px;
+    /* background-color: #333333; */
+    background-color: #181818;
+    backdrop-filter: blur(50px);
+    box-shadow: 0 0 10px #181818;
+}
+#readerContainer select{
+    width: 40%;
+}
+
+#readerContainer .texts {
+    position: relative;
+    /* background-color: #222; */
+    background-color: #303030a2;
+    border-radius: 10px;
+    height: 70vh;
+    padding: 10px;
+    overflow-y: scroll;
+    /* backdrop-filter: blur(10px); */
+
+}
+
+#readerContainer .texts p {
+    margin: 6px 0;
+    color: #ddd;
+    font-size: 1rem;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    white-space: pre-wrap;
+    padding: 5px;
+    background-color: #313131;
+    border-radius: 2px;
+}
+
+select {
+    cursor: pointer;
+}
+
+.box{
+    height: 1000px;
+    width: 1000px;
+    /* aspect-ratio: 1; */
+    position: absolute;
+    transform: translateX(-50%) translateY(-50%);
+    border-radius: 50%;
+}
+
+.box:nth-child(1){
+    background-image: linear-gradient(to bottom,magenta,rgb(187, 0, 255),rgb(7, 15, 90));
+    top: -60px;
+    left: 50%;
+    z-index: 2;
+    background-size: 400% 400%;
+    animation: colorchange 5s ease-in infinite;
+    filter: blur(50px);
+}
+
+.box:nth-child(2){
+    box-shadow:0 0 30px 5px white;
+    background-color: white;
+    top: -60px;
+    left: 49%;
+    filter: blur(1px);
+} 
+
+.box:nth-child(3){
+    background-image: linear-gradient(to bottom,rgba(255, 0, 255, 0.150),rgba(187, 0, 255, 0.150),rgba(16, 24, 92, 0.150));
+    top: 125%;
+    left: 50%;
+    bottom: 0px;
+    filter: blur(10px);
+    animation: colorchange 5s ease-in infinite;
+}
+
+#authContainer{
+    width: 1000px;
+    display: flex;
+    gap: 50px;
+    padding: 20px;
+}
+
+.entrypage{
+    width: 400px;
+    padding-left: 20px;
+}
+
+.intro{
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: start;
+    align-items:center;
+    border-radius: 10px;
+    height: 460px;
+    width: 450px;
+    background-color: hsla(0, 0%, 100%, 0.179);
+    overflow: hidden;
+    border: 1px solid #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    gap: 10px;
+    backdrop-filter: blur(20px);
+}
+
+.intro h1{
+    animation: move 0.5s ease-in;
+    font-weight: 700;
+    letter-spacing: 5px;
+    -webkit-text-stroke: 1px white;
+    color: transparent;
+}
+.intro #text1{
+    opacity: 0;
+    animation: move 0.5s ease-in;
+    animation-delay: 0.5s;
+    animation-fill-mode: forwards;
+}
+
+.intro #text2{
+    opacity: 0;
+    animation: move 0.5s ease-in;
+    animation-delay: 1.0s;
+    animation-fill-mode: forwards;
+    
+}
+
+
+.intro #text3{
+opacity: 0;
+animation: move 0.5s ease-in;
+animation-delay: 1.5s;
+animation-fill-mode: forwards;
+}
+.intro #text4{
+opacity: 0;
+animation: move 0.5s ease-in;
+animation-delay: 2s;
+animation-fill-mode: forwards;
+}
+
+body.reader-active,
+body.writer-active {
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 30%, #040414, #050518 40%, #06071c 80%);
+  background-attachment: fixed;
+  transition: 1s ease-in-out;
+}
+
+body.reader-active::before,
+body.reader-active::after,
+body.writer-active::before, 
+body.writer-active::after
+{
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: -1;
+  background: 
+    radial-gradient(circle at 70% 30%, rgba(120, 0, 255, 0.25), transparent 60%),
+    radial-gradient(circle at 40% 80%, rgba(255, 0, 170, 0.25), transparent 60%),
+    radial-gradient(circle at 20% 60%, rgba(0, 100, 255, 0.2), transparent 70%);
+  filter: blur(120px);
+  mix-blend-mode: screen;
+  animation: darkAuroraFlow 20s linear infinite;
+}
+
+body.writer-active::after 
+body.reader-active::after {
+  opacity: 0.5;
+  animation: darkAuroraFlow2 30s linear infinite;
+}
+
+#waitingContainer{
+    height: 100vh;
+    width: 100%;
+    background-color: #181818;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    position: relative;
+}
+
+#waitingContainer .pos{
+    position: absolute;
+    top: 25%;
+}
+
+#waitingContainer ul{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    gap: 40px;
+
+}
+
+#waitingContainer ul li{
+    height:50px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background-image: linear-gradient(to right,magenta,purple,cyan);
+    background-size: 400% 400%;
+    animation: colorchange 2s ease-in-out infinite,jump 1s ease-in-out infinite;
+}
+
+#waitingContainer ul li:nth-child(1) {
+    animation-delay: 0s;
+}
+#waitingContainer ul li:nth-child(2) {
+    animation-delay: 0.2s;
+}
+#waitingContainer ul li:nth-child(3) {
+    animation-delay: 0.4s;
+}
+#waitingContainer ul li:nth-child(4) {
+    animation-delay: 0.6s;
+}
+#waitingContainer ul li:nth-child(5) {
+    animation-delay: 0.8s;
+}
+
+#downloadChatBtn {
+    width: 40%; 
+    background-color: rgb(145, 33, 209); 
+    transition: 0.3s ease-in-out;
+}
+
+#downloadChatBtn:hover {
+    background-color: rgb(179, 76, 238);
+}
+
+@keyframes jump {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-40px);
+    }
+}
+
+
+@keyframes darkAuroraFlow {
+  0% {
+    transform: translate(0%, 0%) rotate(0deg);
+    background-position: 0% 0%;
+  }
+  50% {
+    transform: translate(-10%, 10%) rotate(180deg);
+    background-position: 100% 100%;
+  }
+  100% {
+    transform: translate(0%, 0%) rotate(360deg);
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes darkAuroraFlow2 {
+  0% {
+    transform: translate(10%, -10%) rotate(0deg);
+    background-position: 100% 0%;
+  }
+  50% {
+    transform: translate(-5%, 15%) rotate(180deg);
+    background-position: 0% 100%;
+  }
+  100% {
+    transform: translate(10%, -10%) rotate(360deg);
+    background-position: 100% 0%;
+  }
+}
+
+
+
+@keyframes move {
+    0%{
+        transform: translateX(-50%);
+        opacity: 0;
+    }
+    100%{
+        transform: translateX(0%);
+        opacity: 1;
+    }
+}
+
+@keyframes colorchange {
+    0%{
+        background-position: 0% 50%;
+    }
+    50%{
+        background-position: 100% 0%;
+    }
+    100%{
+        background-position: 0% 50%;
+    }
+}
